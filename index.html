@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>はんだづけをマスターしよう！ - 中学校 技術科Web教材</title>
+    <title>はんだづけ練習マスター（基礎・安全・練習基板） - 中学校 技術科Web教材</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Font Awesome アイコン -->
@@ -94,57 +94,54 @@
 </head>
 <body class="min-h-screen flex flex-col justify-between relative bg-slate-50 text-slate-900">
 
-    <!-- ==================== 固定ヘッダー ==================== -->
-    <header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-40 px-4 pt-1 pb-2.5 shadow-sm">
-        <!-- 上部著作権表示（薄く配置） -->
-        <div class="max-w-7xl mx-auto flex justify-end">
-            <span class="text-[11px] tracking-wider text-slate-400/70 font-medium select-none">© t-suzuki</span>
-        </div>
-
-        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center space-x-3">
-                <div class="bg-amber-500 text-white p-2.5 rounded-xl shadow-sm flex items-center justify-center">
-                    <i class="fa-solid fa-fire-flame-curved text-xl"></i>
+    <!-- ==================== 固定ヘッダー（完全1行レイアウト） ==================== -->
+    <header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-40 px-3 sm:px-4 py-1.5 shadow-sm">
+        <div class="max-w-7xl mx-auto flex flex-nowrap items-center justify-between gap-2">
+            <!-- 左側：アイコン + タイトル + バッジ（折り返し禁止） -->
+            <div class="flex items-center gap-2 min-w-0">
+                <div class="bg-amber-500 text-white p-2 rounded-xl shadow-sm flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-fire-flame-curved text-base sm:text-lg"></i>
                 </div>
-                <div>
-                    <h1 class="text-lg sm:text-xl md:text-2xl font-black tracking-tight text-slate-900 flex items-center gap-2">
-                        <span>はんだづけ<ruby>練習<rt>れんしゅう</rt></ruby>マスター（<ruby>基礎<rt>きそ</rt></ruby>・<ruby>安全<rt>あんぜん</rt></ruby>）</span>
-                        <span class="text-xs bg-blue-100 text-blue-800 border border-blue-200 px-2.5 py-0.5 rounded-full font-bold hidden sm:inline-block">中学校 技術科Web教材</span>
-                    </h1>
-                </div>
+                <h1 class="text-sm sm:text-base md:text-lg lg:text-xl font-black tracking-tight text-slate-900 flex items-center gap-2 whitespace-nowrap truncate">
+                    <span class="truncate">はんだづけ<ruby>練習<rt>れんしゅう</rt></ruby>マスター（<ruby>基礎<rt>きそ</rt></ruby>・<ruby>安全<rt>あんぜん</rt></ruby>・<ruby>基板<rt>きばん</rt></ruby>）</span>
+                    <span class="text-[11px] bg-blue-100 text-blue-800 border border-blue-200 px-2 py-0.5 rounded-full font-bold hidden xl:inline-block shrink-0">中学校 技術科Web教材</span>
+                </h1>
             </div>
 
-            <div class="flex items-center space-x-2 sm:space-x-3">
-                <div class="relative">
-                    <select id="slide-select" aria-label="スライド目次" class="bg-slate-100 border-2 border-slate-300 text-sm md:text-base font-bold rounded-xl px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer shadow-sm max-w-[210px] sm:max-w-none">
-                        <option value="0">1. タイトル ＆ 今日の流れ</option>
-                        <option value="1">2. 【学習目標】危険予知と技能向上</option>
-                        <option value="2">3. 【意義】なぜ現代でもはんだづけを学ぶの？</option>
-                        <option value="3">4. 【はんだごて】内部構造と4つの良さ</option>
-                        <option value="4">5. 【安全・危険予知】軍手の役割と5つの安全ルール</option>
-                        <option value="5">6. 【はんだづけ手順】5ステップと良い例・悪い例</option>
-                        <option value="6">7. 【体験ラボ】バーチャルはんだづけシミュレーター</option>
-                        <option value="7">8. 【理解度チェック】確認4択クイズ</option>
-                        <option value="8">9. 【まとめ】練習完了チェック ＆ 次のステップ</option>
-                    </select>
-                </div>
+            <!-- 右側：目次プルダウン + 全画面 + 著作権表示（すべて横1列・折り返し禁止） -->
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <select id="slide-select" aria-label="スライド目次" class="bg-slate-100 border-2 border-slate-300 text-xs sm:text-sm font-bold rounded-xl px-2.5 py-1.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer shadow-sm w-44 sm:w-60 md:w-64 lg:w-72 truncate">
+                    <option value="0">1. タイトル ＆ 今日の流れ</option>
+                    <option value="1">2. 【学習目標】危険予知と技能向上</option>
+                    <option value="2">3. 【意義】なぜ現代でもはんだづけを学ぶの？</option>
+                    <option value="3">4. 【はんだごて】内部構造と4つの良さ</option>
+                    <option value="4">5. 【安全・危険予知】軍手の役割と5つの安全ルール</option>
+                    <option value="5">6. 【はんだづけ手順】5ステップと良い例・悪い例</option>
+                    <option value="6">7. 【体験ラボ】バーチャルはんだづけシミュレーター</option>
+                    <option value="7">8. 【実技練習①】使用部品確認 ＆ 1kΩ抵抗5本</option>
+                    <option value="8">9. 【実技練習②】太陽光電池 ＆ ダイナモ発電確認</option>
+                    <option value="9">10. 【理解度チェック】確認4択クイズ</option>
+                    <option value="10">11. 【まとめ】練習完了チェック ＆ 次のステップ</option>
+                </select>
 
-                <button id="fullscreen-btn" title="全画面表示の切替" class="bg-slate-100 hover:bg-slate-200 active:bg-slate-300 px-3.5 py-2.5 rounded-xl border-2 border-slate-300 text-slate-700 font-bold transition flex items-center gap-1.5">
-                    <i class="fa-solid fa-expand text-base"></i>
-                    <span class="text-xs hidden md:inline">全画面</span>
+                <button id="fullscreen-btn" title="全画面表示の切替" class="bg-slate-100 hover:bg-slate-200 active:bg-slate-300 px-2.5 sm:px-3 py-1.5 rounded-xl border-2 border-slate-300 text-slate-700 font-bold transition flex items-center gap-1 shrink-0">
+                    <i class="fa-solid fa-expand text-sm"></i>
+                    <span class="text-xs hidden lg:inline">全画面</span>
                 </button>
+
+                <span class="text-[10px] tracking-wider text-slate-400/70 font-medium select-none hidden md:inline shrink-0 pl-0.5">© t-suzuki</span>
             </div>
         </div>
     </header>
 
-    <!-- ==================== メインコンテンツ領域 (全9スライド) ==================== -->
+    <!-- ==================== メインコンテンツ領域 (全11スライド) ==================== -->
     <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-5 flex flex-col justify-center">
 
-        <!-- ===== SLIDE 01 / 09: タイトル & 今日の流れ ===== -->
+        <!-- ===== SLIDE 01 / 11: タイトル & 今日の流れ ===== -->
         <section id="slide-0" class="slide-container hidden">
             <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-md space-y-6">
                 <div class="border-b border-slate-200 pb-3 flex items-center justify-between">
-                    <span class="text-blue-600 font-bold tracking-wider text-sm md:text-base">SLIDE 01 / 09</span>
+                    <span class="text-blue-600 font-bold tracking-wider text-sm md:text-base">SLIDE 01 / 11</span>
                     <span class="bg-blue-50 text-blue-700 border border-blue-200 text-xs md:text-sm px-3 py-1 rounded-full font-bold">オリエンテーション</span>
                 </div>
 
@@ -157,7 +154,7 @@
                             まずは「はんだづけ」を<br class="hidden sm:inline">安全にマスターしよう！
                         </h2>
                         <p class="text-slate-700 text-base md:text-lg font-medium">
-                            本番の基板製作の前に、はんだづけの仕組み・<ruby>軍手<rt>ぐんて</rt></ruby>をつけた安全作業・美しい「富士山型」のコツを練習しよう！
+                            本番の基板製作の前に、はんだづけの仕組み・<ruby>軍手<rt>ぐんて</rt></ruby>をつけた安全作業・美しい「富士山型」のコツから、<strong>練習基板を使った部品実装と発電チェック</strong>までマスターしよう！
                         </p>
                     </div>
 
@@ -165,25 +162,18 @@
                     <div class="md:col-span-2 flex justify-center">
                         <div class="bg-gradient-to-br from-rose-50 via-amber-50 to-slate-100 border-2 border-amber-300 rounded-2xl p-4 w-full max-w-xs flex flex-col items-center shadow-inner">
                             <svg viewBox="0 0 260 155" class="w-full h-36 animate-float">
-                                <!-- 電源コード・交流記号 -->
                                 <path d="M210,72 L245,72" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
                                 <circle cx="242" cy="72" r="12" fill="#ffffff" stroke="#334155" stroke-width="2"/>
                                 <text x="242" y="77" text-anchor="middle" font-size="14" font-weight="900" fill="#334155">～</text>
-                                <!-- グリップ（持ち手） -->
                                 <rect x="148" y="54" width="66" height="36" rx="8" fill="#2563eb" stroke="#1e3a8a" stroke-width="2.5"/>
                                 <rect x="142" y="50" width="10" height="44" rx="3" fill="#1e293b"/>
-                                <!-- 金属パイプ -->
                                 <rect x="74" y="60" width="68" height="24" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
-                                <!-- 内部セラミックヒーター（赤熱発光） -->
                                 <rect x="78" y="66" width="60" height="12" rx="4" fill="#f97316" class="animate-glow"/>
-                                <!-- こて先 -->
                                 <polygon points="74,60 32,72 74,84" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
-                                <!-- 熱伝導の矢印 -->
                                 <polygon points="95,58 90,46 100,46" fill="#dc2626" class="heat-up"/>
                                 <polygon points="118,58 113,46 123,46" fill="#dc2626" class="heat-up"/>
                                 <polygon points="95,86 90,98 100,98" fill="#dc2626" class="heat-down"/>
                                 <polygon points="118,86 113,98 123,98" fill="#dc2626" class="heat-down"/>
-                                <!-- 溶けるはんだの輝き -->
                                 <circle cx="28" cy="74" r="11" fill="#fde047" class="animate-glow"/>
                                 <ellipse cx="32" cy="86" rx="18" ry="6" fill="#94a3b8"/>
                                 <text x="110" y="34" text-anchor="middle" font-size="11" font-weight="900" fill="#dc2626">🔥 こて先に伝わる熱（約350℃）</text>
@@ -195,31 +185,31 @@
                     </div>
                 </div>
 
-                <!-- 今日の学習ステップ（全9スライド） -->
+                <!-- 今日の学習ステップ（全11スライド） -->
                 <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-3">
                     <h3 class="font-bold text-slate-800 text-base flex items-center gap-2">
-                        <i class="fa-solid fa-map-location-dot text-blue-600"></i> 今日の学習ステップ（全9スライド・はんだづけ集中練習）
+                        <i class="fa-solid fa-map-location-dot text-blue-600"></i> 今日の学習ステップ（全11スライド・基礎から練習基板完成まで）
                     </h3>
                     <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-3 text-sm font-bold text-slate-700">
                         <div class="bg-white p-3.5 rounded-xl border border-slate-200 flex items-center gap-3">
                             <span class="bg-indigo-600 text-white w-7 h-7 rounded-full flex items-center justify-center shrink-0">1</span>
-                            <span>現代でもはんだづけを学ぶ意義</span>
+                            <span>学ぶ意義・仕組み・4つの良さ</span>
                         </div>
                         <div class="bg-white p-3.5 rounded-xl border border-slate-200 flex items-center gap-3">
-                            <span class="bg-blue-600 text-white w-7 h-7 rounded-full flex items-center justify-center shrink-0">2</span>
-                            <span>はんだごての仕組み ＆ 4つの良さ</span>
-                        </div>
-                        <div class="bg-white p-3.5 rounded-xl border border-slate-200 flex items-center gap-3">
-                            <span class="bg-rose-600 text-white w-7 h-7 rounded-full flex items-center justify-center shrink-0">3</span>
+                            <span class="bg-rose-600 text-white w-7 h-7 rounded-full flex items-center justify-center shrink-0">2</span>
                             <span>軍手の理由 ＆ 5つの安全ルール</span>
                         </div>
                         <div class="bg-white p-3.5 rounded-xl border border-slate-200 flex items-center gap-3">
-                            <span class="bg-blue-600 text-white w-7 h-7 rounded-full flex items-center justify-center shrink-0">4</span>
-                            <span>はんだづけの5手順 ＆ 良い形</span>
+                            <span class="bg-blue-600 text-white w-7 h-7 rounded-full flex items-center justify-center shrink-0">3</span>
+                            <span>5手順・富士山型 ＆ 体験ラボ</span>
+                        </div>
+                        <div class="bg-amber-50 border-2 border-amber-400 text-amber-950 p-3.5 rounded-xl flex items-center gap-3">
+                            <span class="bg-amber-500 text-white w-7 h-7 rounded-full flex items-center justify-center shrink-0">4</span>
+                            <span>🔧 練習① 部品確認 ＆ 1kΩ抵抗5本</span>
                         </div>
                         <div class="bg-amber-50 border-2 border-amber-400 text-amber-950 p-3.5 rounded-xl flex items-center gap-3">
                             <span class="bg-amber-500 text-white w-7 h-7 rounded-full flex items-center justify-center shrink-0">5</span>
-                            <span>🔥 バーチャルはんだづけ体験ラボ</span>
+                            <span>⚡ 練習② 太陽光電池 ＆ ダイナモ確認</span>
                         </div>
                         <div class="bg-emerald-600 text-white p-3.5 rounded-xl flex items-center gap-3 shadow-sm">
                             <span class="bg-white text-emerald-800 w-7 h-7 rounded-full flex items-center justify-center shrink-0">6</span>
@@ -230,11 +220,11 @@
             </div>
         </section>
 
-        <!-- ===== SLIDE 02 / 09: 【学習目標】危険予知と技能向上 ===== -->
+        <!-- ===== SLIDE 02 / 11: 【学習目標】危険予知と技能向上 ===== -->
         <section id="slide-1" class="slide-container hidden">
             <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-md space-y-6">
                 <div class="border-b border-slate-200 pb-3 flex items-center justify-between">
-                    <span class="text-blue-600 font-bold tracking-wider text-sm md:text-base">SLIDE 02 / 09</span>
+                    <span class="text-blue-600 font-bold tracking-wider text-sm md:text-base">SLIDE 02 / 11</span>
                     <span class="bg-blue-50 text-blue-700 border border-blue-200 text-xs md:text-sm px-3 py-1 rounded-full font-bold">学習目標</span>
                 </div>
                 <h2 class="text-2xl md:text-3xl font-black text-slate-900 flex items-center gap-3">
@@ -273,8 +263,8 @@
                     <div class="bg-slate-50 p-5 rounded-2xl border-2 border-slate-200 flex items-center space-x-4">
                         <div class="bg-emerald-600 text-white font-black rounded-xl px-4 py-2.5 text-base shrink-0">目標 3</div>
                         <div class="flex-grow">
-                            <h3 class="font-bold text-lg md:text-xl text-slate-900">5手順を守り、練習基板で美しい「富士山型」を作れる</h3>
-                            <p class="text-slate-700 text-sm md:text-base mt-1">「はんだを先に離す→こて先を離す」の順序を体で覚え、本番の電子工作につながる確実な技術を磨こう。</p>
+                            <h3 class="font-bold text-lg md:text-xl text-slate-900">部品の向きと配置を守り、練習基板のLEDを点灯させられる</h3>
+                            <p class="text-slate-700 text-sm md:text-base mt-1">抵抗器・LED・ダイオード・電解コンデンサを正しくはんだづけし、太陽電池とダイナモの発電を確かめよう。</p>
                         </div>
                         <div class="hidden sm:flex text-3xl text-emerald-600">
                             <i class="fa-solid fa-mountain"></i>
@@ -284,11 +274,11 @@
             </div>
         </section>
 
-        <!-- ===== SLIDE 03 / 09: 【新規追加スライド】なぜ現代でもはんだづけを身に付けると良いの？ ===== -->
+        <!-- ===== SLIDE 03 / 11: なぜ現代でもはんだづけを身に付けると良いの？ ===== -->
         <section id="slide-2" class="slide-container hidden">
             <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-md space-y-5">
                 <div class="border-b border-slate-200 pb-3 flex items-center justify-between">
-                    <span class="text-blue-600 font-bold tracking-wider text-sm md:text-base">SLIDE 03 / 09</span>
+                    <span class="text-blue-600 font-bold tracking-wider text-sm md:text-base">SLIDE 03 / 11</span>
                     <span class="bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs md:text-sm px-3 py-1 rounded-full font-bold">学びの意義・キャリア</span>
                 </div>
 
@@ -301,7 +291,6 @@
                     </p>
                 </div>
 
-                <!-- 4つの現代的メリット -->
                 <div class="grid sm:grid-cols-2 gap-4">
                     <div class="bg-indigo-50/70 border-2 border-indigo-300 rounded-2xl p-4 space-y-1.5 card-interactive">
                         <div class="flex items-center gap-2.5 font-black text-indigo-950 text-base md:text-lg">
@@ -353,11 +342,11 @@
             </div>
         </section>
 
-        <!-- ===== SLIDE 04 / 09: 【はんだごて】内部の仕組みと「はんだづけの良さ」 ===== -->
+        <!-- ===== SLIDE 04 / 11: 【はんだごて】内部の仕組みと「はんだづけの良さ」 ===== -->
         <section id="slide-3" class="slide-container hidden">
             <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-md space-y-5">
                 <div class="border-b border-slate-200 pb-3 flex items-center justify-between">
-                    <span class="text-blue-600 font-bold tracking-wider text-sm md:text-base">SLIDE 04 / 09</span>
+                    <span class="text-blue-600 font-bold tracking-wider text-sm md:text-base">SLIDE 04 / 11</span>
                     <span class="bg-blue-50 text-blue-700 border border-blue-200 text-xs md:text-sm px-3 py-1 rounded-full font-bold">１、はんだごて ＆ 基礎知識</span>
                 </div>
                 <h2 class="text-2xl md:text-3xl font-black text-slate-900 flex items-center gap-2">
@@ -365,37 +354,27 @@
                 </h2>
 
                 <div class="grid md:grid-cols-12 gap-5 items-center">
-                    <!-- 左：断面図を再現した動くSVG -->
                     <div class="md:col-span-6 bg-slate-50 p-4 rounded-2xl border-2 border-slate-300 space-y-3">
                         <div class="text-xs md:text-sm font-black text-slate-800">
                             ★ <strong>はんだごて</strong>：はんだと<ruby>接合<rt>せつごう</rt></ruby>部分を加熱する工具
                         </div>
                         <svg viewBox="0 0 380 155" class="w-full h-36 bg-white rounded-xl border border-slate-200">
-                            <!-- 交流電源 -->
                             <path d="M275,78 L325,78" stroke="#334155" stroke-width="3"/>
                             <circle cx="342" cy="78" r="16" fill="#ffffff" stroke="#334155" stroke-width="2.5"/>
                             <text x="342" y="84" text-anchor="middle" font-size="18" font-weight="900" fill="#334155">～</text>
-                            <!-- 金属外筒とこて先 -->
                             <path d="M90,48 L205,48 L205,108 L90,108 L76,94 L25,78 L76,62 Z" fill="#cbd5e1" stroke="#334155" stroke-width="2.5"/>
-                            <!-- セラミックヒーター -->
                             <rect x="92" y="68" width="183" height="20" rx="3" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
                             <path d="M100,78 L112,72 L112,84 L124,72 L124,84 L136,72 L136,84 L148,72 L148,84 L160,72 L160,84 L172,78" fill="none" stroke="#dc2626" stroke-width="2.5" class="animate-glow"/>
-                            <!-- 熱伝導の上下矢印 -->
                             <polygon points="110,64 103,50 117,50" fill="#dc2626" class="heat-up"/>
                             <polygon points="145,64 138,50 152,50" fill="#dc2626" class="heat-up"/>
                             <polygon points="180,64 173,50 187,50" fill="#dc2626" class="heat-up"/>
-
                             <polygon points="110,92 103,106 117,106" fill="#dc2626" class="heat-down"/>
                             <polygon points="145,92 138,106 152,106" fill="#dc2626" class="heat-down"/>
                             <polygon points="180,92 173,106 187,106" fill="#dc2626" class="heat-down"/>
-
-                            <!-- 吹き出しラベル -->
                             <rect x="95" y="10" width="130" height="24" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
                             <text x="160" y="26" text-anchor="middle" font-size="11" font-weight="900" fill="#b91c1c">こて先に伝わる熱</text>
-
                             <rect x="14" y="118" width="76" height="24" rx="12" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
                             <text x="52" y="134" text-anchor="middle" font-size="11" font-weight="900" fill="#0f172a">こて先</text>
-
                             <rect x="188" y="118" width="142" height="24" rx="12" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
                             <text x="259" y="134" text-anchor="middle" font-size="11" font-weight="900" fill="#9a3412">セラミックヒーター</text>
                         </svg>
@@ -405,7 +384,6 @@
                         </div>
                     </div>
 
-                    <!-- 右：はんだづけの良さ 4つ（タップ強調カード） -->
                     <div class="md:col-span-6 space-y-2.5">
                         <div class="text-xs md:text-sm font-black text-slate-700 flex items-center justify-between">
                             <span>★ はんだづけの良さ（4つのメリット）</span>
@@ -436,18 +414,17 @@
             </div>
         </section>
 
-        <!-- ===== SLIDE 05 / 09: 【安全・危険予知】軍手着用の理由と安全ルール ===== -->
+        <!-- ===== SLIDE 05 / 11: 【安全・危険予知】軍手着用の理由と安全ルール ===== -->
         <section id="slide-4" class="slide-container hidden">
             <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-md space-y-4">
                 <div class="border-b border-slate-200 pb-3 flex items-center justify-between">
-                    <span class="text-blue-600 font-bold tracking-wider text-sm md:text-base">SLIDE 05 / 09</span>
+                    <span class="text-blue-600 font-bold tracking-wider text-sm md:text-base">SLIDE 05 / 11</span>
                     <span class="bg-rose-50 text-rose-700 border border-rose-200 text-xs md:text-sm px-3 py-1 rounded-full font-bold">安全・危険予知（KYT）</span>
                 </div>
                 <h2 class="text-2xl md:text-3xl font-black text-slate-900 flex items-center gap-2">
                     <i class="fa-solid fa-triangle-exclamation text-rose-600"></i> なぜ<ruby>軍手<rt>ぐんて</rt></ruby>をつけるの？ ＆ 5つの安全ルール
                 </h2>
 
-                <!-- 軍手着用の重要解説カード -->
                 <div class="bg-gradient-to-r from-amber-50 to-orange-50 border-2 border-amber-400 rounded-2xl p-4 space-y-2 shadow-sm">
                     <div class="flex items-center gap-2 font-black text-amber-950 text-base md:text-lg">
                         <span class="bg-amber-500 text-white px-2.5 py-0.5 rounded-lg text-sm"><i class="fa-solid fa-mitten"></i> 装備の理由</span>
@@ -469,7 +446,6 @@
                     </div>
                 </div>
 
-                <!-- 4つの基本安全ルール -->
                 <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
                     <div class="bg-sky-50/70 border-2 border-sky-300 rounded-2xl p-3.5 space-y-1">
                         <div class="flex items-center gap-2 font-black text-sky-900 text-base">
@@ -508,7 +484,6 @@
                     </div>
                 </div>
 
-                <!-- 失敗したときの重要ルール -->
                 <div class="bg-rose-600 text-white p-3.5 rounded-2xl shadow flex items-center justify-center gap-3 text-center">
                     <i class="fa-solid fa-hand text-xl text-yellow-300"></i>
                     <p class="text-xs md:text-base font-black">
@@ -518,18 +493,17 @@
             </div>
         </section>
 
-        <!-- ===== SLIDE 06 / 09: 【はんだづけ手順】5つのステップと良い例・悪い例 ===== -->
+        <!-- ===== SLIDE 06 / 11: 【はんだづけ手順】5つのステップと良い例・悪い例 ===== -->
         <section id="slide-5" class="slide-container hidden">
             <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-md space-y-5">
                 <div class="border-b border-slate-200 pb-3 flex items-center justify-between">
-                    <span class="text-blue-600 font-bold tracking-wider text-sm md:text-base">SLIDE 06 / 09</span>
+                    <span class="text-blue-600 font-bold tracking-wider text-sm md:text-base">SLIDE 06 / 11</span>
                     <span class="bg-blue-50 text-blue-700 border border-blue-200 text-xs md:text-sm px-3 py-1 rounded-full font-bold">２、はんだづけのやり方</span>
                 </div>
                 <h2 class="text-2xl md:text-3xl font-black text-slate-900 flex items-center gap-2">
                     <i class="fa-solid fa-list-ol text-blue-600"></i> はんだづけの5手順 ＆ 良い形・悪い例
                 </h2>
 
-                <!-- 5つのステップ横並び -->
                 <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-xs md:text-sm">
                     <div class="bg-slate-50 border-2 border-slate-300 rounded-xl p-3 space-y-1">
                         <span class="bg-slate-800 text-white font-black px-2 py-0.5 rounded-full text-xs">❶ 通して曲げる</span>
@@ -553,7 +527,6 @@
                     </div>
                 </div>
 
-                <!-- 良い例・悪い例の視覚比較SVG -->
                 <div class="grid md:grid-cols-3 gap-4 pt-1">
                     <div class="bg-emerald-50/70 border-2 border-emerald-400 rounded-2xl p-4 text-center space-y-2">
                         <span class="bg-emerald-600 text-white text-xs font-black px-3 py-1 rounded-full">⭕ 良い例：きれいな富士山型</span>
@@ -561,7 +534,6 @@
                             <rect x="20" y="75" width="160" height="14" fill="#15803d"/>
                             <rect x="65" y="71" width="70" height="4" fill="#eab308"/>
                             <line x1="100" y1="15" x2="100" y2="85" stroke="#64748b" stroke-width="5"/>
-                            <!-- 富士山の裾野カーブ -->
                             <path d="M68,71 Q92,68 97,36 L103,36 Q108,68 132,71 Z" fill="#94a3b8" stroke="#334155" stroke-width="1.5"/>
                         </svg>
                         <p class="text-xs font-bold text-emerald-950">ツヤがあり、裾野がなめらかに広がっている！</p>
@@ -573,7 +545,6 @@
                             <rect x="20" y="75" width="160" height="14" fill="#15803d"/>
                             <rect x="65" y="71" width="70" height="4" fill="#eab308"/>
                             <line x1="100" y1="15" x2="100" y2="85" stroke="#64748b" stroke-width="5"/>
-                            <!-- 団子状 -->
                             <ellipse cx="100" cy="52" rx="22" ry="17" fill="#94a3b8" stroke="#be123c" stroke-width="2"/>
                         </svg>
                         <p class="text-xs font-bold text-rose-950">基板が温まっておらず団子状になり、すぐ外れる！</p>
@@ -587,7 +558,6 @@
                             <rect x="112" y="71" width="46" height="4" fill="#eab308"/>
                             <line x1="65" y1="15" x2="65" y2="85" stroke="#64748b" stroke-width="5"/>
                             <line x1="135" y1="15" x2="135" y2="85" stroke="#64748b" stroke-width="5"/>
-                            <!-- 隣とくっつく -->
                             <path d="M46,71 Q65,40 100,56 Q135,40 154,71 Z" fill="#94a3b8" stroke="#b45309" stroke-width="2"/>
                         </svg>
                         <p class="text-xs font-bold text-amber-950">はんだが多すぎて隣のランドとつながりショート！</p>
@@ -596,11 +566,11 @@
             </div>
         </section>
 
-        <!-- ===== SLIDE 07 / 09: 【体験シミュレーター】バーチャルはんだづけ体験ラボ ===== -->
+        <!-- ===== SLIDE 07 / 11: 【体験シミュレーター】バーチャルはんだづけ体験ラボ ===== -->
         <section id="slide-6" class="slide-container hidden">
             <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-md space-y-4">
                 <div class="border-b border-slate-200 pb-3 flex items-center justify-between">
-                    <span class="text-blue-600 font-bold tracking-wider text-sm md:text-base">SLIDE 07 / 09</span>
+                    <span class="text-blue-600 font-bold tracking-wider text-sm md:text-base">SLIDE 07 / 11</span>
                     <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs md:text-sm px-3 py-1 rounded-full font-bold">事前練習シミュレーター</span>
                 </div>
 
@@ -614,35 +584,25 @@
                 </div>
 
                 <div class="grid md:grid-cols-12 gap-4 items-stretch">
-                    <!-- 左：リアルタイム接合断面SVGシミュレーション -->
                     <div class="md:col-span-7 bg-slate-900 rounded-2xl p-4 flex flex-col justify-between border-2 border-slate-700 shadow-inner">
                         <div id="solder-lab-banner" class="bg-emerald-500/20 border border-emerald-400 text-emerald-200 text-xs md:text-sm font-bold px-3 py-2 rounded-xl text-center">
                             ✨ 適正加熱（3.0秒）＆適量で、美しい「富士山型」になりました！
                         </div>
 
                         <svg viewBox="0 0 420 200" class="w-full h-44 my-1">
-                            <!-- 基板 -->
                             <rect x="30" y="148" width="360" height="22" rx="4" fill="#15803d" stroke="#86efac" stroke-width="1.5"/>
-                            <!-- 焦げエフェクト（過熱時表示） -->
                             <ellipse id="sim-burn-mark" cx="210" cy="148" rx="68" ry="8" fill="#1c1917" opacity="0"/>
-                            <!-- ランド（銅箔） -->
                             <rect x="155" y="142" width="110" height="6" rx="2" fill="#eab308"/>
-                            <!-- リード線 -->
                             <line x1="210" y1="45" x2="210" y2="178" stroke="#cbd5e1" stroke-width="8" stroke-linecap="round"/>
 
-                            <!-- こて先 -->
                             <g id="sim-iron-group" transform="translate(0, 0)">
                                 <polygon points="95,70 198,136 95,104" fill="#94a3b8" stroke="#e2e8f0" stroke-width="2"/>
                                 <polygon id="sim-iron-tip-heat" points="165,115 198,136 165,126" fill="#f97316" opacity="0.7"/>
                             </g>
 
-                            <!-- 糸はんだ -->
                             <line x1="330" y1="68" x2="222" y2="132" stroke="#e2e8f0" stroke-width="6" stroke-linecap="round" stroke-dasharray="6 3"/>
-
-                            <!-- 形成されるはんだフィレット -->
                             <path id="sim-solder-fillet" d="M162,142 Q200,136 205,92 L215,92 Q220,136 258,142 Z" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
 
-                            <!-- ステータスバッジ -->
                             <rect x="268" y="16" width="136" height="36" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
                             <text id="sim-temp-readout" x="336" y="39" text-anchor="middle" fill="#38bdf8" font-size="13" font-weight="900">接合部: 245℃ (適正)</text>
                         </svg>
@@ -660,7 +620,6 @@
                         </div>
                     </div>
 
-                    <!-- 右：スライダー操作＆Chart.jsリアルタイム温度グラフ -->
                     <div class="md:col-span-5 flex flex-col justify-between gap-3">
                         <div class="bg-slate-50 p-4 rounded-2xl border border-slate-300 space-y-3">
                             <div>
@@ -691,12 +650,291 @@
             </div>
         </section>
 
-        <!-- ===== SLIDE 08 / 09: 【理解度チェック】確認4択クイズ ===== -->
+        <!-- ===== SLIDE 08 / 11: 【新規追加】３、はんだづけの練習をしよう①（部品確認・1kΩ抵抗5本） ===== -->
         <section id="slide-7" class="slide-container hidden">
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-md space-y-5">
+                <div class="border-b border-slate-200 pb-3 flex items-center justify-between">
+                    <span class="text-blue-600 font-bold tracking-wider text-sm md:text-base">SLIDE 08 / 11</span>
+                    <span class="bg-amber-100 text-amber-900 border border-amber-300 text-xs md:text-sm px-3 py-1 rounded-full font-bold">３、はんだづけの練習をしよう（ステップ①・②）</span>
+                </div>
+                <h2 class="text-xl md:text-3xl font-black text-slate-900 flex items-center gap-2">
+                    <i class="fa-solid fa-microchip text-amber-500"></i> 練習① 使用部品の確認 ＆ 1kΩ抵抗器（5本）の練習
+                </h2>
+
+                <div class="grid md:grid-cols-12 gap-5 items-stretch">
+                    <!-- 左側：① 使用部品の確認（タップチェック式） -->
+                    <div class="md:col-span-6 bg-slate-50 border-2 border-slate-300 rounded-2xl p-4 space-y-3 flex flex-col justify-between">
+                        <div class="flex items-center justify-between">
+                            <span class="bg-slate-800 text-white text-xs md:text-sm font-black px-3 py-1 rounded-full">① 使用部品の確認（9種類）</span>
+                            <span class="text-xs font-bold text-blue-600">👇 タップで確認</span>
+                        </div>
+                        <p class="text-xs md:text-sm font-bold text-slate-700">
+                            作業を始める前に、トレーの中に以下の部品がすべてそろっているか数えよう！
+                        </p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs md:text-sm font-bold">
+                            <button type="button" onclick="this.classList.toggle('bg-emerald-100'); this.classList.toggle('border-emerald-500');" class="text-left bg-white border border-slate-300 rounded-xl p-2.5 flex items-center justify-between transition">
+                                <span>🟩 練習基板</span>
+                                <span class="text-blue-700 font-black">1枚</span>
+                            </button>
+                            <button type="button" onclick="this.classList.toggle('bg-emerald-100'); this.classList.toggle('border-emerald-500');" class="text-left bg-white border border-slate-300 rounded-xl p-2.5 flex items-center justify-between transition">
+                                <span>🟫 抵抗器 1kΩ（茶・黒・赤）</span>
+                                <span class="text-rose-600 font-black">5本</span>
+                            </button>
+                            <button type="button" onclick="this.classList.toggle('bg-emerald-100'); this.classList.toggle('border-emerald-500');" class="text-left bg-white border border-slate-300 rounded-xl p-2.5 flex items-center justify-between transition">
+                                <span>🟦 抵抗器 620Ω（青・赤・茶）</span>
+                                <span class="text-blue-700 font-black">1本</span>
+                            </button>
+                            <button type="button" onclick="this.classList.toggle('bg-emerald-100'); this.classList.toggle('border-emerald-500');" class="text-left bg-white border border-slate-300 rounded-xl p-2.5 flex items-center justify-between transition">
+                                <span>🟧 抵抗器 300Ω（橙・黒・茶）</span>
+                                <span class="text-blue-700 font-black">1本</span>
+                            </button>
+                            <button type="button" onclick="this.classList.toggle('bg-emerald-100'); this.classList.toggle('border-emerald-500');" class="text-left bg-white border border-slate-300 rounded-xl p-2.5 flex items-center justify-between transition">
+                                <span>🔋 電解コンデンサ 470μF 16V</span>
+                                <span class="text-blue-700 font-black">1個</span>
+                            </button>
+                            <button type="button" onclick="this.classList.toggle('bg-emerald-100'); this.classList.toggle('border-emerald-500');" class="text-left bg-white border border-slate-300 rounded-xl p-2.5 flex items-center justify-between transition">
+                                <span>⬛ ダイオード 1N4001</span>
+                                <span class="text-blue-700 font-black">1本</span>
+                            </button>
+                            <button type="button" onclick="this.classList.toggle('bg-emerald-100'); this.classList.toggle('border-emerald-500');" class="text-left bg-white border border-slate-300 rounded-xl p-2.5 flex items-center justify-between transition">
+                                <span>🔴 赤色LED</span>
+                                <span class="text-rose-600 font-black">2本</span>
+                            </button>
+                            <button type="button" onclick="this.classList.toggle('bg-emerald-100'); this.classList.toggle('border-emerald-500');" class="text-left bg-white border border-slate-300 rounded-xl p-2.5 flex items-center justify-between transition">
+                                <span>🧵 やに入りはんだ・めっき線</span>
+                                <span class="text-blue-700 font-black">各1式</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 右側：② 抵抗器のはんだづけ（5つの茶・黒・赤） -->
+                    <div class="md:col-span-6 bg-amber-50/70 border-2 border-amber-400 rounded-2xl p-4 space-y-3 flex flex-col justify-between">
+                        <div>
+                            <span class="bg-amber-600 text-white text-xs md:text-sm font-black px-3 py-1 rounded-full">② 抵抗器のはんだづけ（5つの茶・黒・赤）</span>
+                            <h3 class="font-black text-amber-950 text-base md:text-lg mt-2">
+                                基板の左エリア（TP1〜TP6）に1kΩ抵抗器を5本配置しよう！
+                            </h3>
+                        </div>
+
+                        <!-- 練習基板左エリアの分かりやすいSVG図解 -->
+                        <div class="bg-slate-900 rounded-xl p-3 border border-slate-700">
+                            <svg viewBox="0 0 340 165" class="w-full h-36">
+                                <!-- 練習基板（左側拡大） -->
+                                <rect x="15" y="10" width="215" height="145" rx="6" fill="#d97706" stroke="#fde68a" stroke-width="2"/>
+                                <rect x="20" y="15" width="205" height="135" rx="4" fill="#b45309"/>
+                                <!-- 区切り白線 -->
+                                <line x1="20" y1="58" x2="225" y2="58" stroke="#fef3c7" stroke-width="2"/>
+                                <line x1="20" y1="106" x2="225" y2="106" stroke="#fef3c7" stroke-width="2"/>
+
+                                <!-- 上段：TP1 - 1kΩ - TP2 -->
+                                <text x="38" y="34" font-size="11" font-weight="900" fill="#fef3c7">TP1</text>
+                                <rect x="38" y="38" width="14" height="14" fill="none" stroke="#fef3c7" stroke-width="2"/>
+                                <line x1="52" y1="45" x2="185" y2="45" stroke="#cbd5e1" stroke-width="3"/>
+                                <rect x="92" y="38" width="52" height="14" rx="5" fill="#f5deb3" stroke="#78350f" stroke-width="1.5"/>
+                                <rect x="102" y="38" width="5" height="14" fill="#78350f"/>
+                                <rect x="112" y="38" width="5" height="14" fill="#0f172a"/>
+                                <rect x="122" y="38" width="5" height="14" fill="#dc2626"/>
+                                <rect x="185" y="38" width="14" height="14" fill="none" stroke="#fef3c7" stroke-width="2"/>
+                                <text x="183" y="34" font-size="11" font-weight="900" fill="#fef3c7">TP2</text>
+
+                                <!-- 中段：2本（段違い） -->
+                                <line x1="45" y1="73" x2="115" y2="73" stroke="#cbd5e1" stroke-width="3"/>
+                                <rect x="58" y="66" width="44" height="14" rx="5" fill="#f5deb3" stroke="#78350f" stroke-width="1.5"/>
+                                <rect x="66" y="66" width="4" height="14" fill="#78350f"/>
+                                <rect x="74" y="66" width="4" height="14" fill="#0f172a"/>
+                                <rect x="82" y="66" width="4" height="14" fill="#dc2626"/>
+                                <text x="58" y="96" font-size="10" font-weight="900" fill="#fef3c7">TP3</text>
+
+                                <text x="145" y="75" font-size="10" font-weight="900" fill="#fef3c7">TP4</text>
+                                <line x1="125" y1="92" x2="195" y2="92" stroke="#cbd5e1" stroke-width="3"/>
+                                <rect x="138" y="85" width="44" height="14" rx="5" fill="#f5deb3" stroke="#78350f" stroke-width="1.5"/>
+                                <rect x="146" y="85" width="4" height="14" fill="#78350f"/>
+                                <rect x="154" y="85" width="4" height="14" fill="#0f172a"/>
+                                <rect x="162" y="85" width="4" height="14" fill="#dc2626"/>
+
+                                <!-- 下段：TP5 - 2本並列 - TP6 -->
+                                <text x="35" y="122" font-size="10" font-weight="900" fill="#fef3c7">TP5</text>
+                                <line x1="65" y1="120" x2="175" y2="120" stroke="#cbd5e1" stroke-width="3"/>
+                                <rect x="96" y="113" width="48" height="13" rx="4" fill="#f5deb3" stroke="#78350f" stroke-width="1.5"/>
+                                <rect x="105" y="113" width="4" height="13" fill="#78350f"/>
+                                <rect x="113" y="113" width="4" height="13" fill="#0f172a"/>
+                                <rect x="121" y="113" width="4" height="13" fill="#dc2626"/>
+
+                                <line x1="65" y1="138" x2="175" y2="138" stroke="#cbd5e1" stroke-width="3"/>
+                                <rect x="96" y="131" width="48" height="13" rx="4" fill="#f5deb3" stroke="#78350f" stroke-width="1.5"/>
+                                <rect x="105" y="131" width="4" height="13" fill="#78350f"/>
+                                <rect x="113" y="131" width="4" height="13" fill="#0f172a"/>
+                                <rect x="121" y="131" width="4" height="13" fill="#dc2626"/>
+                                <text x="182" y="122" font-size="10" font-weight="900" fill="#fef3c7">TP6</text>
+
+                                <!-- 右側注釈 -->
+                                <text x="242" y="45" font-size="11" font-weight="900" fill="#fde047">すべて 1kΩ抵抗器</text>
+                                <text x="242" y="63" font-size="10" font-weight="bold" fill="#e2e8f0">（茶・黒・赤・金）</text>
+                                <text x="242" y="92" font-size="10" font-bold" fill="#86efac">✓ 抵抗器に向き（＋－）</text>
+                                <text x="242" y="108" font-size="10" font-bold" fill="#86efac">　はありません！</text>
+                                <text x="242" y="134" font-size="10" font-bold" fill="#fca5a5">✓ 計10か所を富士山型に</text>
+                                <text x="242" y="149" font-size="10" font-bold" fill="#fca5a5">　はんだづけしよう！</text>
+                            </svg>
+                        </div>
+
+                        <div class="bg-white border border-amber-300 rounded-xl p-2.5 text-xs md:text-sm font-bold text-slate-800">
+                            💡 <strong>ポイント</strong>：620Ω（青・赤・茶）や300Ω（橙・黒・茶）と混ぜないよう、<strong>「茶・黒・赤」の5本だけ</strong>を先に使おう！
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SLIDE 09 / 11: 【新規追加】３、はんだづけの練習をしよう②（太陽光電池＆ダイナモ発電の確認） ===== -->
+        <section id="slide-8" class="slide-container hidden">
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-md space-y-4">
+                <div class="border-b border-slate-200 pb-3 flex items-center justify-between">
+                    <span class="text-blue-600 font-bold tracking-wider text-sm md:text-base">SLIDE 09 / 11</span>
+                    <span class="bg-emerald-100 text-emerald-900 border border-emerald-300 text-xs md:text-sm px-3 py-1 rounded-full font-bold">３、はんだづけの練習をしよう（ステップ③・④）</span>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <h2 class="text-xl md:text-3xl font-black text-slate-900 flex items-center gap-2">
+                        <i class="fa-solid fa-bolt text-amber-500"></i> 練習② 太陽光電池 ＆ ダイナモによる発電の確認
+                    </h2>
+                    <span class="text-xs font-black bg-rose-100 text-rose-800 border border-rose-300 px-3 py-1 rounded-full">
+                        ⚠️ 極性（＋・－）の向きに超注意！
+                    </span>
+                </div>
+
+                <!-- 部品の極性（向き）重要ルールバー -->
+                <div class="grid sm:grid-cols-3 gap-2.5 text-xs md:text-sm">
+                    <div class="bg-rose-50 border-2 border-rose-300 rounded-xl p-2.5 font-bold text-slate-900">
+                        🔴 <strong>赤色LED（C・D）</strong>：<br>
+                        リード線の<strong>長い方がアノード（＋）</strong>！<br>
+                        <span class="text-rose-700">Cは＋が上 ／ Dは＋が下</span>
+                    </div>
+                    <div class="bg-blue-50 border-2 border-blue-300 rounded-xl p-2.5 font-bold text-slate-900">
+                        ⬛ <strong>整流用ダイオード（F）</strong>：<br>
+                        <strong>灰色の帯（白線）がある方が（－）</strong>！<br>
+                        <span class="text-blue-700">灰色の帯が「右」になる向き</span>
+                    </div>
+                    <div class="bg-amber-50 border-2 border-amber-300 rounded-xl p-2.5 font-bold text-slate-900">
+                        🔋 <strong>電解コンデンサ（G）</strong>：<br>
+                        リード線の<strong>長い方が（＋）</strong>！<br>
+                        <span class="text-amber-800">長い方が「上（＋）」・Eは何も入れない</span>
+                    </div>
+                </div>
+
+                <!-- 基板全体回路図SVG ＋ テスト切り替えボタン -->
+                <div class="grid md:grid-cols-12 gap-4 items-center">
+                    <div class="md:col-span-8 bg-slate-900 rounded-2xl p-3.5 border-2 border-slate-700 space-y-2">
+                        <svg viewBox="0 0 560 205" class="w-full h-44">
+                            <!-- 基板ベース -->
+                            <rect x="20" y="16" width="520" height="172" rx="8" fill="#d97706" stroke="#fde68a" stroke-width="2.5"/>
+                            <rect x="26" y="22" width="508" height="160" rx="6" fill="#b45309"/>
+                            <line x1="168" y1="22" x2="168" y2="182" stroke="#fef3c7" stroke-width="2"/>
+
+                            <!-- 左エリア：1kΩ×5（縮小表示） -->
+                            <rect x="55" y="42" width="46" height="11" rx="3" fill="#f5deb3"/>
+                            <rect x="40" y="76" width="38" height="11" rx="3" fill="#f5deb3"/>
+                            <rect x="92" y="94" width="38" height="11" rx="3" fill="#f5deb3"/>
+                            <rect x="58" y="130" width="44" height="10" rx="3" fill="#f5deb3"/>
+                            <rect x="58" y="148" width="44" height="10" rx="3" fill="#f5deb3"/>
+
+                            <!-- コネクタ2つ（ソーラーDC・ダイナモ） -->
+                            <rect x="195" y="56" width="38" height="24" rx="3" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+                            <text x="242" y="72" font-size="11" font-weight="900" fill="#fef3c7">ソーラー(DC 2ピン)</text>
+
+                            <rect x="195" y="96" width="46" height="26" rx="3" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+                            <text x="200" y="138" font-size="11" font-weight="900" fill="#fef3c7">ダイナモ(3ピン)</text>
+
+                            <!-- 配線パターン -->
+                            <path d="M233,64 L365,64 M435,64 L485,64 L485,112 M241,108 L295,108 M355,108 L415,108 L415,155 L485,155" fill="none" stroke="#fef3c7" stroke-width="3.5"/>
+
+                            <!-- A: 300Ω（橙・黒・茶） -->
+                            <rect x="372" y="56" width="58" height="16" rx="5" fill="#f5deb3" stroke="#78350f" stroke-width="1.5"/>
+                            <rect x="384" y="56" width="5" height="16" fill="#f97316"/>
+                            <rect x="394" y="56" width="5" height="16" fill="#0f172a"/>
+                            <rect x="404" y="56" width="5" height="16" fill="#78350f"/>
+                            <text x="401" y="47" text-anchor="middle" font-size="11" font-weight="900" fill="#fde047">A: 300Ω(橙黒茶)</text>
+
+                            <!-- B: 620Ω（青・赤・茶） -->
+                            <rect x="372" y="92" width="58" height="16" rx="5" fill="#f5deb3" stroke="#78350f" stroke-width="1.5"/>
+                            <rect x="384" y="92" width="5" height="16" fill="#2563eb"/>
+                            <rect x="394" y="92" width="5" height="16" fill="#dc2626"/>
+                            <rect x="404" y="92" width="5" height="16" fill="#78350f"/>
+                            <text x="401" y="85" text-anchor="middle" font-size="11" font-weight="900" fill="#93c5fd">B: 620Ω(青赤茶)</text>
+
+                            <!-- E: 何も入れない -->
+                            <circle cx="325" cy="84" r="9" fill="none" stroke="#fef3c7" stroke-width="1.5"/>
+                            <text x="325" y="88" text-anchor="middle" font-size="10" font-weight="bold" fill="#fef3c7">E(空)</text>
+
+                            <!-- F: ダイオード（灰色の帯が右） -->
+                            <rect x="298" y="101" width="52" height="14" rx="2" fill="#1e293b" stroke="#e2e8f0" stroke-width="1.5"/>
+                            <rect x="338" y="101" width="7" height="14" fill="#cbd5e1"/>
+                            <text x="324" y="128" text-anchor="middle" font-size="10" font-weight="900" fill="#fef3c7">F: ダイオード(帯右)</text>
+
+                            <!-- G: 電解コンデンサ（長い方＋が上） -->
+                            <rect x="332" y="140" width="44" height="28" rx="6" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+                            <text x="386" y="149" font-size="11" font-weight="900" fill="#fde047">＋(長)</text>
+                            <text x="354" y="178" text-anchor="middle" font-size="10" font-weight="900" fill="#fef3c7">G: コンデンサ</text>
+
+                            <!-- LED C（＋が上）と LED D（＋が下） -->
+                            <circle id="prac-led-c-glow" cx="445" cy="134" r="24" fill="#ef4444" opacity="0"/>
+                            <circle cx="445" cy="134" r="12" fill="#fca5a5" stroke="#ffffff" stroke-width="2"/>
+                            <text x="445" y="114" text-anchor="middle" font-size="11" font-weight="900" fill="#fde047">C (+上)</text>
+
+                            <circle cx="502" cy="134" r="12" fill="#fca5a5" stroke="#ffffff" stroke-width="2"/>
+                            <text x="502" y="164" text-anchor="middle" font-size="11" font-weight="900" fill="#93c5fd">D (+下)</text>
+                        </svg>
+
+                        <div id="prac-test-banner" class="bg-slate-800 border border-slate-600 rounded-xl p-2.5 text-xs md:text-sm font-bold text-amber-300 text-center">
+                            👇 下のボタンを押して、③太陽光電池と④ダイナモの発電チェック方法を確認しよう！
+                        </div>
+                    </div>
+
+                    <!-- 右側：③太陽光電池確認 と ④ダイナモ発電確認 -->
+                    <div class="md:col-span-4 space-y-3 flex flex-col justify-between">
+                        <div class="bg-amber-50 border-2 border-amber-400 rounded-2xl p-3.5 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="bg-amber-600 text-white text-xs font-black px-2.5 py-0.5 rounded-full">③ 太陽光電池の確認</span>
+                                <button type="button" onclick="simulatePracticeTest('solar')" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs px-2.5 py-1 rounded-lg shadow">
+                                    ☀️ 点灯テスト
+                                </button>
+                            </div>
+                            <ul class="text-xs font-bold text-slate-800 space-y-1">
+                                <li>・<strong>A</strong> に 300Ω（橙・黒・茶）</li>
+                                <li>・<strong>C</strong> に LED（プラスが上）</li>
+                                <li>・<strong>D</strong> に LED（プラスが下）</li>
+                                <li class="text-emerald-800">✅ 太陽コネクタ（2ピン）をソーラーにつなぎ、光を当てて <strong>Cが点灯</strong>すればOK！</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-blue-50 border-2 border-blue-400 rounded-2xl p-3.5 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="bg-blue-600 text-white text-xs font-black px-2.5 py-0.5 rounded-full">④ ダイナモ発電の確認</span>
+                                <button type="button" onclick="simulatePracticeTest('dynamo')" class="bg-blue-600 hover:bg-blue-500 text-white font-black text-xs px-2.5 py-1 rounded-lg shadow">
+                                    🔄 ハンドルテスト
+                                </button>
+                            </div>
+                            <ul class="text-xs font-bold text-slate-800 space-y-1">
+                                <li>・<strong>B</strong> に 620Ω（青・赤・茶） / <strong>E</strong> は空欄</li>
+                                <li>・<strong>F</strong> に ダイオード（灰色帯が右）</li>
+                                <li>・<strong>G</strong> に 電解コンデンサ（長い方が上）</li>
+                                <li class="text-emerald-800">✅ ダイナモコネクタ（3ピン）をつなぎ、ハンドルを回して <strong>Cが点灯</strong>すればOK！</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-rose-600 text-white rounded-xl p-2.5 text-xs font-black text-center">
+                            ⚠️ コネクタをはずすときは、リード線を切らないよう<strong>必ずコネクタ本体を持って</strong>はずそう！
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SLIDE 10 / 11: 【理解度チェック】確認4択クイズ ===== -->
+        <section id="slide-9" class="slide-container hidden">
             <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-md space-y-6">
                 <div class="border-b border-slate-200 pb-3 flex items-center justify-between">
-                    <span class="text-blue-600 font-bold tracking-wider text-sm md:text-base">SLIDE 08 / 09</span>
-                    <span class="bg-amber-50 text-amber-800 border border-amber-200 text-xs md:text-sm px-3 py-1 rounded-full font-bold">実技前の最終確認</span>
+                    <span class="text-blue-600 font-bold tracking-wider text-sm md:text-base">SLIDE 10 / 11</span>
+                    <span class="bg-amber-50 text-amber-800 border border-amber-200 text-xs md:text-sm px-3 py-1 rounded-full font-bold">確認クイズ</span>
                 </div>
                 <h2 class="text-2xl md:text-3xl font-black text-slate-900 flex items-center gap-2">
                     <i class="fa-solid fa-clipboard-question text-blue-600"></i> 理解度チェック4択クイズ（全4問）
@@ -733,7 +971,7 @@
                             <canvas id="quiz-chart"></canvas>
                         </div>
 
-                        <p id="quiz-feedback-msg" class="text-base md:text-lg font-bold text-slate-800">素晴らしい！安全ルールとはんだづけのやり方をしっかり理解できていますね！</p>
+                        <p id="quiz-feedback-msg" class="text-base md:text-lg font-bold text-slate-800">素晴らしい！安全ルールとはんだづけ練習のやり方をしっかり理解できていますね！</p>
 
                         <div class="pt-2 flex flex-wrap justify-center gap-3">
                             <button onclick="restartQuiz()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-6 py-3 rounded-xl text-base transition border border-slate-300">
@@ -748,11 +986,11 @@
             </div>
         </section>
 
-        <!-- ===== SLIDE 09 / 09: 【まとめ】練習完了セルフチェック ＆ 次のステップ ===== -->
-        <section id="slide-8" class="slide-container hidden">
+        <!-- ===== SLIDE 11 / 11: 【まとめ】練習完了セルフチェック ＆ 次のステップ ===== -->
+        <section id="slide-10" class="slide-container hidden">
             <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-md space-y-6">
                 <div class="border-b border-slate-200 pb-3 flex items-center justify-between">
-                    <span class="text-blue-600 font-bold tracking-wider text-sm md:text-base">SLIDE 09 / 09</span>
+                    <span class="text-blue-600 font-bold tracking-wider text-sm md:text-base">SLIDE 11 / 11</span>
                     <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs md:text-sm px-3 py-1 rounded-full font-bold">まとめ・練習基板チェック</span>
                 </div>
                 <h2 class="text-2xl md:text-3xl font-black text-slate-900 flex items-center gap-2">
@@ -761,25 +999,25 @@
 
                 <!-- 今日の3大ポイント -->
                 <div class="grid md:grid-cols-3 gap-4">
-                    <div class="bg-indigo-50/60 border-2 border-indigo-200 p-4 rounded-2xl space-y-1.5">
-                        <span class="bg-indigo-600 text-white text-xs font-black px-2.5 py-0.5 rounded-full">まとめ ①</span>
-                        <h3 class="font-black text-slate-900 text-base md:text-lg">現代でも活きる一生の技能</h3>
-                        <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
-                            電子機器の修理や試作品づくりなど、機械化時代でも<strong>人間の手によるはんだづけ技術</strong>は大きな武器になります。
-                        </p>
-                    </div>
                     <div class="bg-rose-50/60 border-2 border-rose-200 p-4 rounded-2xl space-y-1.5">
-                        <span class="bg-rose-600 text-white text-xs font-black px-2.5 py-0.5 rounded-full">まとめ ②</span>
+                        <span class="bg-rose-600 text-white text-xs font-black px-2.5 py-0.5 rounded-full">まとめ ①</span>
                         <h3 class="font-black text-slate-900 text-base md:text-lg">軍手着用と5つの安全ルール</h3>
                         <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
-                            部品の伝熱や飛散から手を守るため<strong>綿製の軍手</strong>を着用し、換気・こて台戻し・飛散防止を徹底します。
+                            伝熱や飛散から手を守るため<strong>綿製の軍手</strong>を着用し、換気・こて台戻し・飛散防止を徹底します。
+                        </p>
+                    </div>
+                    <div class="bg-amber-50/60 border-2 border-amber-200 p-4 rounded-2xl space-y-1.5">
+                        <span class="bg-amber-500 text-white text-xs font-black px-2.5 py-0.5 rounded-full">まとめ ②</span>
+                        <h3 class="font-black text-slate-900 text-base md:text-lg">美しい「富士山型」の鉄則</h3>
+                        <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+                            ランドとリード線の両方を約3秒温め、<strong>先にはんだを離してからこて先を離す</strong>ことでツヤのある富士山型になります。
                         </p>
                     </div>
                     <div class="bg-emerald-50/60 border-2 border-emerald-200 p-4 rounded-2xl space-y-1.5">
                         <span class="bg-emerald-600 text-white text-xs font-black px-2.5 py-0.5 rounded-full">まとめ ③</span>
-                        <h3 class="font-black text-slate-900 text-base md:text-lg">美しい「富士山型」の鉄則</h3>
+                        <h3 class="font-black text-slate-900 text-base md:text-lg">極性確認と2つの発電テスト</h3>
                         <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
-                            ランドとリード線の両方を約3秒温め、<strong>先にはんだを離してからこて先を離す</strong>ことでツヤのある富士山型になります。
+                            LED・ダイオード・コンデンサの向きを正しく実装し、<strong>太陽光電池とダイナモの両方でLED Cが点灯</strong>すれば練習合格です！
                         </p>
                     </div>
                 </div>
@@ -792,19 +1030,19 @@
                     <div class="grid sm:grid-cols-2 gap-3" id="checklist-grid">
                         <button type="button" onclick="toggleCheckItem(this)" class="check-item text-left bg-white hover:bg-emerald-50 border-2 border-slate-300 rounded-xl p-3.5 font-bold text-slate-800 flex items-center gap-3 transition text-sm md:text-base">
                             <i class="fa-regular fa-square text-2xl text-slate-400 check-icon"></i>
-                            <span>① 軍手を正しく着用し、換気・こて台戻しなど安全ルールを守れた</span>
+                            <span>① 軍手を着用し、安全ルールを守って富士山型にはんだづけできた</span>
                         </button>
                         <button type="button" onclick="toggleCheckItem(this)" class="check-item text-left bg-white hover:bg-emerald-50 border-2 border-slate-300 rounded-xl p-3.5 font-bold text-slate-800 flex items-center gap-3 transition text-sm md:text-base">
                             <i class="fa-regular fa-square text-2xl text-slate-400 check-icon"></i>
-                            <span>② 「先にはんだを離す → 次にこて先を離す」の順番で作業できた</span>
+                            <span>② 1kΩ抵抗5本・300Ω・620Ω・LED・ダイオード・コンデンサを正しく配置した</span>
                         </button>
                         <button type="button" onclick="toggleCheckItem(this)" class="check-item text-left bg-white hover:bg-emerald-50 border-2 border-slate-300 rounded-xl p-3.5 font-bold text-slate-800 flex items-center gap-3 transition text-sm md:text-base">
                             <i class="fa-regular fa-square text-2xl text-slate-400 check-icon"></i>
-                            <span>③ 表面につやがあり、裾野が広がった「富士山型」になっている</span>
+                            <span>③ 太陽電池コネクタ（2ピン）をつなぎ、LED Cの点灯を確認した</span>
                         </button>
                         <button type="button" onclick="toggleCheckItem(this)" class="check-item text-left bg-white hover:bg-emerald-50 border-2 border-slate-300 rounded-xl p-3.5 font-bold text-slate-800 flex items-center gap-3 transition text-sm md:text-base">
                             <i class="fa-regular fa-square text-2xl text-slate-400 check-icon"></i>
-                            <span>④ 団子状（イモはんだ）や隣のランドとの接触（ブリッジ）がない</span>
+                            <span>④ ダイナモコネクタ（3ピン）をつなぎ、ハンドルを回してLED Cが点灯した</span>
                         </button>
                     </div>
                 </div>
@@ -837,10 +1075,10 @@
             <div class="flex-1 max-w-md mx-2">
                 <div class="flex justify-between text-xs md:text-sm text-slate-600 font-bold mb-1">
                     <span>学習の進み具合</span>
-                    <span id="slide-num-indicator">1 / 9</span>
+                    <span id="slide-num-indicator">1 / 11</span>
                 </div>
                 <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
-                    <div id="progress-bar" class="bg-blue-600 h-2.5 rounded-full transition-all duration-300" style="width: 11.1%;"></div>
+                    <div id="progress-bar" class="bg-blue-600 h-2.5 rounded-full transition-all duration-300" style="width: 9.1%;"></div>
                 </div>
             </div>
 
@@ -852,9 +1090,9 @@
 
     <!-- ==================== JavaScript メインロジック ==================== -->
     <script>
-        // ---------- 1. スライド切り替えロジック (全9スライド) ----------
+        // ---------- 1. スライド切り替えロジック (全11スライド) ----------
         let currentSlide = 0;
-        const totalSlides = 9;
+        const totalSlides = 11;
 
         function goToSlide(index) {
             if (index >= 0 && index < totalSlides) {
@@ -887,7 +1125,7 @@
             document.getElementById('prev-btn').disabled = (currentSlide === 0);
             document.getElementById('next-btn').disabled = (currentSlide === totalSlides - 1);
 
-            // スライド表示時のChart.js初期化（バーチャルはんだづけ体験ラボはslide-6）
+            // バーチャルはんだづけ体験ラボはslide-6
             if (currentSlide === 6 && !solderTempChartInstance) {
                 initSolderTempChart();
                 updateSolderLab();
@@ -971,7 +1209,6 @@
             const timeSec = parseFloat(document.getElementById('heat-time-slider').value);
             const amountPct = parseInt(document.getElementById('solder-amount-slider').value, 10);
 
-            // 接合部温度のシミュレーション計算（室温25℃からこて先350℃へ向かって上昇）
             const jointTemp = Math.round(25 + 325 * (1 - Math.exp(-0.38 * timeSec)));
 
             const timeLabel = document.getElementById('heat-time-label');
@@ -981,7 +1218,6 @@
             const burnMark = document.getElementById('sim-burn-mark');
             const tempReadout = document.getElementById('sim-temp-readout');
 
-            // ラベル更新
             if (timeSec < 2.0) {
                 timeLabel.innerText = `${timeSec.toFixed(1)} 秒（加熱不足）`;
                 timeLabel.className = 'text-amber-600';
@@ -1006,7 +1242,6 @@
 
             tempReadout.textContent = `接合部: ${jointTemp}℃`;
 
-            // 状態判定とSVGフィレット変形
             if (jointTemp < 215) {
                 burnMark.setAttribute('opacity', '0');
                 fillet.setAttribute('d', 'M184,132 Q178,108 210,104 Q242,108 236,132 Q210,138 184,132 Z');
@@ -1053,22 +1288,27 @@
         });
 
 
-        // ---------- 3. Slide 8 (index 7): 理解度チェック4択クイズ ----------
+        // ---------- 3. Slide 9 (index 8): 練習基板の点灯テストシミュレーター ----------
+        function simulatePracticeTest(mode) {
+            const glow = document.getElementById('prac-led-c-glow');
+            const banner = document.getElementById('prac-test-banner');
+            glow.setAttribute('opacity', '0.95');
+            glow.classList.add('animate-glow');
+
+            if (mode === 'solar') {
+                banner.innerHTML = '☀️ <strong>太陽光電池テストOK！</strong> ソーラー(DC) → A(300Ω) → LED C(+上) に電気が流れ、赤色LED Cが点灯しました！';
+                banner.className = 'bg-amber-500/20 border border-amber-400 rounded-xl p-2.5 text-xs md:text-sm font-bold text-amber-200 text-center';
+            } else {
+                banner.innerHTML = '🔄 <strong>ダイナモ発電テストOK！</strong> ダイナモ(3ピン) → F(ダイオード帯右) → G(コンデンサ+上) → B(620Ω) を通り、LED Cが点灯しました！';
+                banner.className = 'bg-blue-500/20 border border-blue-400 rounded-xl p-2.5 text-xs md:text-sm font-bold text-blue-200 text-center';
+            }
+        }
+
+
+        // ---------- 4. Slide 10 (index 9): 理解度チェック4択クイズ ----------
         const QUIZ_DATA = [
             {
-                question: "【問1】 AIやロボットが普及した現代でも、はんだづけの技能を身に付けると良い理由はどれでしょう？",
-                options: [
-                    "1. 電子機器の仕組みの理解や、断線・故障を自分で修理（SDGs）したり試作品を作ったりできるから",
-                    "2. どんな金属でも1000℃以上で強力に溶接できるようになるから",
-                    "3. 最新のスマホの画面割れをすべてはんだで直せるから",
-                    "4. 工場のすべての電子部品を今でも手作業だけで作っているから"
-                ],
-                answer: 0,
-                explanation: "電子機器の中身の理解や、断線の修理・再利用（SDGs）、世界に一つの試作品づくりなど、現代でも多くの場面で役立つ技能です！",
-                hint: "スライド3の「なぜ現代でもはんだづけを学ぶの？」の4つのポイントを思い出そう！"
-            },
-            {
-                question: "【問2】 はんだづけの作業中に「綿製の軍手」を着用する理由として正しいものはどれでしょう？",
+                question: "【問1】 はんだづけの作業中に「綿製の軍手」を着用する理由として正しいものはどれでしょう？",
                 options: [
                     "1. 軍手をしていれば約350℃のこて先を直接握ってもまったく熱くないから",
                     "2. 部品を伝わる熱によるやけどや、飛び散るはんだ・リード線の切り口から手を守るため",
@@ -1080,7 +1320,7 @@
                 hint: "スライド5の「なぜ軍手をつけるの？」の3つのポイントを思い出そう！"
             },
             {
-                question: "【問3】 はんだづけの手順で、はんだが適量溶けたあとに「離す順番」として正しいものはどれでしょう？",
+                question: "【問2】 はんだづけの手順で、はんだが適量溶けたあとに「離す順番」として正しいものはどれでしょう？",
                 options: [
                     "1. こて先を先に離し、そのあとではんだを離す",
                     "2. はんだを先に離し、はんだが十分流れてからこて先を離す",
@@ -1089,19 +1329,31 @@
                 ],
                 answer: 1,
                 explanation: "こて先を先に離すと糸はんだがくっついて固まってしまいます。「先にはんだを離す → 次にこて先を離す」が鉄則です！",
-                hint: "もしこて先を先に離したら、糸はんだがどうなるか想像してみよう！"
+                hint: "スライド6の5手順を思い出してみよう！"
             },
             {
-                question: "【問4】 良いはんだづけの形（富士山型）を作るために大切なことはどれでしょう？",
+                question: "【問3】 練習基板で部品を取り付けるとき、極性（＋・－の向き）のルールとして正しいものはどれでしょう？",
                 options: [
-                    "1. 基板のランドとリード線の両方をしっかり温めてから、適量のはんだを流し込む",
-                    "2. 基板は温めず、糸はんだだけをこて先に直接当てて団子状に乗せる",
-                    "3. 隣のランドとつながるくらい大量にはんだを盛る",
-                    "4. こて先を10秒以上当て続けて基板が黒く焦げるまで加熱する"
+                    "1. 赤色LEDはリード線の長い方がアノード（＋）で、Cはプラスを上・Dはプラスを下にする",
+                    "2. 整流用ダイオードは灰色の線（帯）がある方を左向きにする",
+                    "3. 電解コンデンサはリード線の短い方を上にする",
+                    "4. 1kΩ抵抗器は必ず左から茶・黒・赤の向きにそろえないと動かない"
                 ],
                 answer: 0,
-                explanation: "ランドとリード線の両方を約3秒適正に温め、適量のはんだを流し込むことで、ツヤのある美しい富士山型になります！",
-                hint: "スライド6・7の「富士山型」と「イモはんだ・ブリッジ」の違いを思い浮かべよう！"
+                explanation: "LEDと電解コンデンサはリード線の長い方が（＋）、ダイオードは灰色の帯が（－）で右向きにします！（抵抗器に向きはありません）",
+                hint: "スライド9の上部にある「極性（＋・－）の向き」3つのカードを確かめよう！"
+            },
+            {
+                question: "【問4】 練習基板で動作確認が終わったあと、コネクタをはずすときの正しいやり方はどれでしょう？",
+                options: [
+                    "1. リード線を引っ張って勢いよく引き抜く",
+                    "2. リード線を切らないように、必ずコネクタ本体を持ってはずす",
+                    "3. ニッパでリード線を根元から切り落とす",
+                    "4. はんだごてでコネクタを溶かしてはずす"
+                ],
+                answer: 1,
+                explanation: "細いリード線を引っ張ると断線してしまいます。必ず白いプラスチックのコネクタ本体をつまんで引き抜きます！",
+                hint: "スライド9の右下の赤い注意バーを思い出そう！"
             }
         ];
 
@@ -1176,7 +1428,7 @@
 
             const msgEl = document.getElementById('quiz-feedback-msg');
             if (finalScorePercent === 100) {
-                msgEl.innerText = "パーフェクト！安全ルールとはんだづけのやり方を完璧にマスターしました！";
+                msgEl.innerText = "パーフェクト！安全ルールとはんだづけ練習のやり方を完璧にマスターしました！";
             } else if (finalScorePercent >= 50) {
                 msgEl.innerText = "ナイスチャレンジ！解説を振り返れば練習基板もバッチリ成功します！";
             } else {
@@ -1225,7 +1477,7 @@
         }
 
 
-        // ---------- 4. Slide 9 (index 8): セルフチェックリスト ----------
+        // ---------- 5. Slide 11 (index 10): セルフチェックリスト ----------
         function toggleCheckItem(btn) {
             const icon = btn.querySelector('.check-icon');
             const isChecked = btn.classList.contains('border-emerald-500');
